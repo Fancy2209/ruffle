@@ -1,3 +1,5 @@
+#[cfg(feature = "steamworks")]
+use crate::backends::SteamWorksExternalInterfaceProvider;
 use crate::backends::{
     DesktopExternalInterfaceProvider, DesktopFSCommandProvider, DesktopNavigatorInterface,
     DesktopUiBackend, PathAllowList,
@@ -292,6 +294,13 @@ impl ActivePlayer {
             builder = builder.with_external_interface(Box::new(DesktopExternalInterfaceProvider {
                 spoof_url: opt.player.spoof_url.clone(),
             }));
+        } else {
+            #[cfg(feature = "steamworks")]
+            {
+                builder = builder.with_external_interface(Box::new(
+                    SteamWorksExternalInterfaceProvider::default(),
+                ));
+            }
         }
 
         if !opt.gamepad_button_mapping.is_empty() {
@@ -330,9 +339,9 @@ impl ActivePlayer {
                 .expect("Couldn't create ui backend"),
             )
             .with_autoplay(true)
-            .with_letterbox(opt.player.letterbox.unwrap_or(Letterbox::On))
+            .with_letterbox(opt.player.letterbox.unwrap_or(Letterbox::Off))
             .with_max_execution_duration(opt.player.max_execution_duration.unwrap_or(Duration::MAX))
-            .with_quality(opt.player.quality.unwrap_or(StageQuality::High))
+            .with_quality(opt.player.quality.unwrap_or(StageQuality::High16x16))
             .with_align(
                 opt.player.align.unwrap_or_default(),
                 opt.player.force_align.unwrap_or_default(),
@@ -352,7 +361,7 @@ impl ActivePlayer {
             .with_avm2_dse_enabled(opt.avm2_dse_enabled);
         let player = builder.build();
 
-        window.set_title(&window_title(&readable_name, opt.custom_title.as_deref()));
+        window.set_title("Find Matt's Cats");
 
         SWF_INFO.with(|i| *i.borrow_mut() = Some(readable_name));
 

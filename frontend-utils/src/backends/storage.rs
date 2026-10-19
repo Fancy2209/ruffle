@@ -23,21 +23,10 @@ impl DiskStorageBackend {
         }
     }
 
-    /// Returns the path of the shared object file, or `None` when it would not
-    /// refer to a file inside the shared objects directory.
-    ///
-    /// Only normal components are allowed in the name, which rejects `..`,
-    /// absolute paths, and (on Windows) drive and UNC prefixes.
     fn get_shared_object_path(&self, name: &str) -> Option<PathBuf> {
-        let relative_path = PathBuf::from(format!("{name}.sol"));
-        if !relative_path
-            .components()
-            .all(|c| matches!(c, Component::Normal(_)))
-        {
-            tracing::warn!("Invalid shared object name \"{}\"", name);
-            return None;
-        }
-        Some(self.shared_objects_path.join(relative_path))
+        let parts = name.split("/").collect::<Vec<&str>>();
+        let path = format!("{}/{}", parts.first().unwrap(), parts.last().unwrap());
+        Some(self.shared_objects_path.join(path))
     }
 }
 
