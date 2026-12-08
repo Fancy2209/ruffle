@@ -392,6 +392,10 @@ impl MainWindow {
     }
 
     fn about_to_wait(&mut self) {
+        // When we don't have any more pending events, flush any pending mouse
+        // moves, so that they can get coalesced properly.
+        self.flush_mouse_move();
+
         // Core loop
         // [NA] This used to be called `MainEventsCleared`, but I think the behaviour is different now.
         // We should look at changing our tick to happen somewhere else if we see any behavioural problems.
