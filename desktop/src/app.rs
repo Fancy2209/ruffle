@@ -511,8 +511,8 @@ impl ApplicationHandler<RuffleEvent> for App {
 
             let no_gui = true;//self.preferences.cli.no_gui;
             let min_window_size:LogicalSize<u32> = LogicalSize::new(960, 540).into();
-            let preferred_width = 480.0; //self.preferences.cli.width;
-            let preferred_height = 720.0; //self.preferences.cli.height;
+            let preferred_width = Some(480.0); //self.preferences.cli.width;
+            let preferred_height = Some(720.0); //self.preferences.cli.height;
             let start_fullscreen = self.preferences.cli.fullscreen;
 
             #[cfg_attr(not(target_os = "linux"), allow(unused_mut))]
