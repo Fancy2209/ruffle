@@ -112,12 +112,12 @@ impl From<&GlobalPreferences> for LaunchOptions {
     }
 }
 
-fn window_title(content_name: &str, custom_title: Option<&str>) -> String {
+/*fn window_title(content_name: &str, custom_title: Option<&str>) -> String {
     let name = custom_title
         .filter(|name| !name.trim().is_empty())
         .unwrap_or(content_name);
     format!("Ruffle - {name}")
-}
+}*/
 
 /// Represents a current Player and any associated state with that player,
 /// which may be lost when this Player is closed (dropped)
@@ -588,7 +588,7 @@ impl<E: std::error::Error + 'static> FutureSpawner<E> for WinitExecutor {
     }
 }
 
-#[cfg(test)]
+/*#[cfg(test)]
 mod tests {
     use super::window_title;
 
@@ -623,4 +623,4 @@ mod tests {
             format!("Ruffle - {name}")
         );
     }
-}
+}*/

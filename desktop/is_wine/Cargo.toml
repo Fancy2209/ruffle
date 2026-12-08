@@ -40,3 +40,5 @@ path = "src/lib.rs"
 [dependencies.windows]
 version = "0.59"
 features = ["Win32_System_LibraryLoader"]
+
+[lints]

@@ -2,7 +2,7 @@ use ruffle_core::backend::storage::StorageBackend;
 use std::fs;
 use std::fs::File;
 use std::io::Write;
-use std::path::{Component, PathBuf};
+use std::path::PathBuf;
 
 pub struct DiskStorageBackend {
     shared_objects_path: PathBuf,
