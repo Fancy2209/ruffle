@@ -510,7 +510,7 @@ impl ApplicationHandler<RuffleEvent> for App {
                 Icon::from_rgba(icon_bytes.to_vec(), 32, 32).expect("App icon should be correct");
 
             let no_gui = true;//self.preferences.cli.no_gui;
-            let min_window_size:LogicalSize<u32> = LogicalSize::new(960, 540).into();
+            let min_window_size:LogicalSize<u32> = LogicalSize::new(480, 720).into();
             let preferred_width = Some(480.0); //self.preferences.cli.width;
             let preferred_height = Some(720.0); //self.preferences.cli.height;
             let start_fullscreen = self.preferences.cli.fullscreen;
@@ -522,6 +522,7 @@ impl ApplicationHandler<RuffleEvent> for App {
                 .with_window_icon(Some(icon))
                 .with_resizable(true)
                 .with_min_inner_size(min_window_size)
+                .with_inner_size(min_window_size)
                 .with_max_inner_size(min_window_size);
 
             /*#[cfg(target_os = "linux")]
