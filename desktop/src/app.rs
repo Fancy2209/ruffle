@@ -230,11 +230,9 @@ impl MainWindow {
                         index: None,
                     };
                     self.player.handle_event(event);
-                    self.check_redraw();
                 } else if phase == TouchPhase::Moved {
                     let event = PlayerEvent::MouseMove { x, y };
                     self.player.handle_event(event);
-                    self.check_redraw();
                 } else if phase == TouchPhase::Ended {
                     let event = PlayerEvent::MouseUp {
                         x,
@@ -242,7 +240,6 @@ impl MainWindow {
                         button: RuffleMouseButton::Left,
                     };
                     self.player.handle_event(event);
-                    self.check_redraw();
                 }
             }
             WindowEvent::KeyboardInput { event, .. } => {
