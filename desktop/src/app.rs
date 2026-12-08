@@ -501,7 +501,7 @@ impl ApplicationHandler<RuffleEvent> for App {
                         .unwrap()
                         .parent()
                         .unwrap()
-                        .join("Find Matt's Cats.swf"),
+                        .join("FAST FOOD FUNKIN'.swf"),
                 )
                 .unwrap(),
             );
@@ -511,14 +511,14 @@ impl ApplicationHandler<RuffleEvent> for App {
 
             let no_gui = true;//self.preferences.cli.no_gui;
             let min_window_size:LogicalSize<u32> = LogicalSize::new(960, 540).into();
-            let preferred_width = self.preferences.cli.width;
-            let preferred_height = self.preferences.cli.height;
+            let preferred_width = 480.0; //self.preferences.cli.width;
+            let preferred_height = 720.0; //self.preferences.cli.height;
             let start_fullscreen = self.preferences.cli.fullscreen;
 
             #[cfg_attr(not(target_os = "linux"), allow(unused_mut))]
             let window_attributes = WindowAttributes::default()
                 .with_visible(false)
-                .with_title("Find Matt's Cats")
+                .with_title("FAST FOOD FUNKIN'")
                 .with_window_icon(Some(icon))
                 .with_resizable(true)
                 .with_min_inner_size(min_window_size)
@@ -683,7 +683,7 @@ impl ApplicationHandler<RuffleEvent> for App {
             }
 
             (Some(main_window), RuffleEvent::CloseFile) => {
-                main_window.gui.window().set_title("Find Matt's Cats"); // Reset title since file has been closed.
+                main_window.gui.window().set_title("FAST FOOD FUNKIN'"); // Reset title since file has been closed.
                 main_window.gui.close_movie(&mut main_window.player);
             }
 

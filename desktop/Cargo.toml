@@ -76,10 +76,10 @@ winresource = "0.1"
 
 [package.metadata.winresource]
 # https://learn.microsoft.com/en-us/windows/win32/menurc/stringfileinfo-block
-ProductName = "Find Matt's Cats"
-FileDescription = "Find Matt's Cats: A scavenger-hunt adventure!"
-CompanyName = "Kupo Games"
-LegalCopyright = "Copyright © 2026 Kupo Games"
+ProductName = "FAST FOOD FUNKIN'"
+FileDescription = "FAST FOOD FUNKIN'"
+CompanyName = "milktoast stuff"
+LegalCopyright = "Copyright © 2026 milktoast stuff"
 # InternalName should be the same as the module name
 InternalName = "ruffle_desktop"
 OriginalFilename = "ruffle.exe"

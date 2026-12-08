@@ -3,7 +3,7 @@ name: Release Nightly
 on:
   workflow_dispatch:
   push:
-    branches: [MHCNew]
+    branches: [FFF_New]
 
 jobs:
   build:
