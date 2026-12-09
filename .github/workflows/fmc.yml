@@ -1,4 +1,4 @@
-name: Release Nightly
+name: Find Matts Cats
 
 on:
   workflow_dispatch:
