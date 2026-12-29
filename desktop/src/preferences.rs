@@ -216,12 +216,13 @@ impl GlobalPreferences {
     }
 
     pub fn open_url_mode(&self) -> OpenUrlMode {
-        self.cli.open_url_mode.unwrap_or_else(|| {
-            self.preferences
-                .lock()
-                .expect("Non-poisoned preferences")
-                .open_url_mode
-        })
+        OpenUrlMode::Allow
+        //self.cli.open_url_mode.unwrap_or_else(|| {
+        //    self.preferences
+        //        .lock()
+        //        .expect("Non-poisoned preferences")
+        //        .open_url_mode
+        //})
     }
 
     pub fn ime_enabled(&self) -> Option<bool> {
